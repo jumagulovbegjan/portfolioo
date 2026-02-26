@@ -1,0 +1,122 @@
+@function multiple-box-shadow($n) {
+  $value: '#{random(2000)}px #{random(2000)}px #FFF';
+  @for $i from 2 through $n {
+    $value: '#{$value}, #{random(2000)}px #{random(2000)}px #FFF';
+  }
+  @return unquote($value);
+}
+
+$shadows-small: multiple-box-shadow(700);
+$shadows-medium: multiple-box-shadow(200);
+$shadows-big: multiple-box-shadow(100);
+
+html {
+  height: 100%;
+  background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+  overflow: hidden;
+}
+
+#stars, #stars2, #stars3 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: transparent;
+}
+
+#stars {
+  box-shadow: $shadows-small;
+  width: 1px;
+  height: 1px;
+  animation: animStar 50s linear infinite;
+
+  &:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    box-shadow: $shadows-small;
+  }
+}
+
+#stars2 {
+  box-shadow: $shadows-medium;
+  width: 2px;
+  height: 2px;
+  animation: animStar 100s linear infinite;
+
+  &:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    box-shadow: $shadows-medium;
+  }
+}
+
+#stars3 {
+  box-shadow: $shadows-big;
+  width: 3px;
+  height: 3px;
+  animation: animStar 150s linear infinite;
+
+  &:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 3px;
+    height: 3px;
+    background: transparent;
+    box-shadow: $shadows-big;
+  }
+}
+
+@keyframes animStar {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-2000px); }
+}
+@media (max-width: 576px) {
+  #stars {
+    animation: animStar 30s linear infinite;
+  }
+
+  #stars2 {
+    animation: animStar 60s linear infinite;
+  }
+
+  #stars3 {
+    animation: animStar 90s linear infinite;
+  }
+}
+@media (min-width: 577px) and (max-width: 992px) {
+  #stars {
+    animation: animStar 40s linear infinite;
+  }
+
+  #stars2 {
+    animation: animStar 80s linear infinite;
+  }
+
+  #stars3 {
+    animation: animStar 120s linear infinite;
+  }
+}
+@media (min-width: 993px) {
+  #stars {
+    animation: animStar 50s linear infinite;
+  }
+
+  #stars2 {
+    animation: animStar 100s linear infinite;
+  }
+
+  #stars3 {
+    animation: animStar 150s linear infinite;
+  }
+}
